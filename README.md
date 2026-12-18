@@ -2,6 +2,8 @@
   <img src="assets/heixiong-logo.png" alt="heixiong (台灣黑熊) logo" width="200" />
 </p>
 
+[![PostgreSQL 14-19 tests](https://github.com/bunko666-cloud/heixiong_portable/actions/workflows/test.yml/badge.svg)](https://github.com/bunko666-cloud/heixiong_portable/actions/workflows/test.yml)
+
 # heixiong_portable 0.1.0 — 台灣黑熊（heixiong）的純 SQL / PL/pgSQL 可攜版
 
 > **English summary.** `heixiong_portable` is a pure SQL / PL/pgSQL re-implementation of the
@@ -14,7 +16,7 @@
 > a plain `.sql` script that creates a `heixiong_portable` schema, `CREATE EXTENSION` from the filesystem, or
 > `pg_tle`. Verified on PostgreSQL 19.0 (Debian GNU/Linux 13, x86_64): a 1,458-case Python reference oracle
 > matches the portable edition in 1458/1458 cases in all three install modes; Base R matches 1450/1458.
-> Functional verification only — no performance testing was done. License: PostgreSQL License.
+> Functional verification only — no performance testing was done. License: PostgreSQL License. Supported PostgreSQL versions: 14–19 (tested).
 
 heixiong（Rust/pgrx 擴充，[github.com/bunko666-cloud/heixiong](https://github.com/bunko666-cloud/heixiong)，commit `525a13c`）提供雙變量陣列統計、回歸、相似度、假設檢定與離群值函式 `heixiong_*`。
 在 Amazon RDS、GCP Cloud SQL 等託管服務上無法安裝自行編譯的 Rust 擴充，而且這些服務也沒有提供 PL/Python、PL/R。
@@ -94,7 +96,7 @@ OLS 系列的參數順序是 **(y, x)**，也就是第一個參數是應變數�
 | IMMUTABLE / STRICT / PARALLEL | 一致：全部 IMMUTABLE、STRICT、PARALLEL SAFE |
 | 實作語言 | 公開函式 38 個皆 LANGUAGE plpgsql |
 | 內部輔助函式 | 51 個（40 個 plpgsql、11 個 sql），名稱以 `heixiong_portable_` 開頭 |
-| PostgreSQL | 在 19.0 驗證 |
+| PostgreSQL | 支援 14–19（已測試）：14.25、15.20、16.16、17.12、18.7、19.0，三種安裝方式（plain、檔案系統 CREATE EXTENSION、pg_tle 1.5.3）的 Python 參考對照全部通過；GitHub Actions 對 PG 14–19 持續測試。 / Supported PostgreSQL versions: 14–19 (tested) |
 | pg_tle | 1.5.3，在 PG 19.0 註冊、安裝、解除安裝成功 |
 
 ### 主要語意（與 Rust 版相同）
