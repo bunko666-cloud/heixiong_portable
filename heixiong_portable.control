@@ -1,0 +1,3 @@
+comment = 'heixiong_portable: pure SQL/PL/pgSQL portable edition of heixiong (bivariate array statistics)'
+default_version = '0.1.0'
+relocatable = false

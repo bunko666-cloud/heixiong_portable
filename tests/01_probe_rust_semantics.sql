@@ -1,0 +1,42 @@
+SET statement_timeout = '60s';
+SET temp_file_limit = '1GB';
+\pset null '∅'
+\set ON_ERROR_STOP off
+\set VERBOSITY verbose
+select 'multi' k, heixiong_dot(ARRAY[[1,2],[3,4]]::float8[], ARRAY[[1,1],[1,1]]::float8[]);
+select 'multidim_array_dims', array_dims(ARRAY[[1,2],[3,4]]::float8[]);
+select 'lb0' k, heixiong_zscore('[0:2]={1,2,4}'::float8[]);
+select 'out_lb0', * from heixiong_outliers_iqr('[0:5]={1,2,3,4,5,100}'::float8[]);
+select 'nullpair' k, heixiong_dot(ARRAY[1,NULL,3]::float8[], ARRAY[2,5,NULL]::float8[]), heixiong_corr(ARRAY[1,NULL,3,4]::float8[], ARRAY[2,5,6,NULL]::float8[]);
+select 'nan_unpaired', heixiong_dot(ARRAY['NaN',1]::float8[], ARRAY[NULL,2]::float8[]);
+select 'inf_unpaired', heixiong_corr(ARRAY['Infinity',1,2]::float8[], ARRAY[NULL,2,3]::float8[]);
+select 'nan_num', heixiong_dot(ARRAY['NaN',1]::numeric[], ARRAY[NULL,2]::numeric[]);
+select 'len_mismatch', heixiong_corr(ARRAY[1,2]::float8[], ARRAY[1,2,3]::float8[]);
+select 'len_mismatch_dot', heixiong_dot(ARRAY[1,2]::float8[], ARRAY[1,2,3]::float8[]);
+select 'empty', heixiong_corr('{}'::float8[], '{}'::float8[]), heixiong_dot('{}'::float8[], '{}'::float8[]), heixiong_covar_pop('{}'::float8[], '{}'::float8[]);
+select 'one', heixiong_corr('{1}'::float8[], '{2}'::float8[]), heixiong_covar_samp('{1}'::float8[], '{2}'::float8[]), heixiong_covar_pop('{1}'::float8[], '{2}'::float8[]), heixiong_spearman('{1}'::float8[], '{2}'::float8[]), heixiong_kendall('{1}'::float8[], '{2}'::float8[]);
+select 'constx', heixiong_corr('{1,1,1}'::float8[], '{2,3,4}'::float8[]), heixiong_spearman('{1,1,1}'::float8[], '{2,3,4}'::float8[]), heixiong_kendall('{1,1,1}'::float8[], '{2,3,4}'::float8[]);
+select * from heixiong_ols('{2,3,4}'::float8[], '{1,1,1}'::float8[]);
+select * from heixiong_ols('{2,4}'::float8[], '{1,2}'::float8[]);
+select * from heixiong_ols('{2}'::float8[], '{1}'::float8[]);
+select * from heixiong_ols('{1,2,3,5}'::float8[], '{1,2,3,4}'::float8[]);
+select heixiong_ols_predict('{1,2,3,5}'::float8[], '{1,2,3,4}'::float8[], 5), heixiong_ols_predict('{1,2,3,5}'::float8[], '{1,2,3,4}'::float8[], 'NaN');
+select 'cosine0', heixiong_cosine_sim('{0,0}'::float8[], '{1,2}'::float8[]);
+select 'welch', * from heixiong_welch_t('{1,2,3}'::float8[], '{2,4,6,8}'::float8[]);
+select 'welch_const', * from heixiong_welch_t('{1,1,1}'::float8[], '{2,2,2}'::float8[]);
+select 'welch_small', * from heixiong_welch_t('{1}'::float8[], '{2,2,2}'::float8[]);
+select 'mw', * from heixiong_mann_whitney('{1,2,3}'::float8[], '{2,4,6,8}'::float8[]);
+select 'mw_ties', * from heixiong_mann_whitney('{1,1}'::float8[], '{1,1}'::float8[]);
+select 'mw_empty', * from heixiong_mann_whitney('{}'::float8[], '{1,1}'::float8[]);
+select 'zs', heixiong_zscore('{1,NULL,3,5}'::float8[]), heixiong_zscore('{1,1}'::float8[]), heixiong_zscore('{1}'::float8[]);
+select 'iqr', * from heixiong_outliers_iqr('{1,2,3,4,5,100,NULL,-50}'::float8[]);
+select 'iqr_k0', * from heixiong_outliers_iqr('{1,2,3,4,5,100}'::float8[], 0);
+select 'iqr_kneg', * from heixiong_outliers_iqr('{1,2,3,4,5,100}'::float8[], -1);
+select 'iqr_short', * from heixiong_outliers_iqr('{1,2,100}'::float8[]);
+select 'mad', * from heixiong_outliers_mad('{1,2,3,4,5,100,NULL,-50}'::float8[]);
+select 'mad_zero', * from heixiong_outliers_mad('{1,1,1,1,5}'::float8[]);
+select 'mad_thr', * from heixiong_outliers_mad('{1,2,3,4,5,100}'::float8[], 0);
+select 'signed0', heixiong_spearman('{-0,0,1}'::float8[], '{1,2,3}'::float8[]), heixiong_kendall('{-0,0,1}'::float8[], '{3,2,1}'::float8[]);
+select 'huge_num', heixiong_dot(ARRAY[1e308, 1]::numeric[], ARRAY[10, 1]::numeric[]);
+select 'out_of_range', heixiong_zscore(ARRAY[1e400]::numeric[]);
+select 'tiny', heixiong_corr(ARRAY['1e-20','2e-20','3e-20']::numeric[], ARRAY['2e-20','1e-20','3.5e-20']::numeric[]);
